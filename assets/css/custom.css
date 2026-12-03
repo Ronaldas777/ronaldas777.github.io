@@ -3,22 +3,23 @@
   --accent-hover: #1f5941;
   --heading-color: #12261e;
   --default-color: #162b23;
+  --contrast-color: #000;
   --surface-color: #f3f8f5;
   --border-color: #cfe0d6;
   --light-green: #e4f1ea;
   --dark-green: #162b23;
 }
 
+body { font-family: "Roboto", sans-serif; background: var(--surface-color); color: var(--default-color); }
 body, p, li, td, .xp-card p, .stat-card p, .progress-description, .section-title p { color: var(--default-color); }
-body { font-family: "Roboto", sans-serif; background: var(--surface-color); }
 h1, h2, h3, h4, h5, h6, .xp-card h3, .skill-card h4 { font-family: "Raleway", sans-serif; color: var(--heading-color); font-weight: 700; }
 a { color: var(--accent-color); text-decoration: none; }
 a:hover { color: var(--accent-hover); }
 
 /* Buttons & Navigation */
 .btn { border-radius: 30px; padding: 12px 28px; font-weight: 600; }
-.btn-primary, .btn-outline:hover { background: var(--accent-color); border: 2px solid var(--accent-color); color: #fff; }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn-primary, .btn-primary:hover, .btn-outline:hover { background: var(--accent-color); border: 2px solid var(--accent-color); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-outline { border: 2px solid var(--accent-color); color: var(--accent-color); background: transparent; }
 
 .header { background: #fff; box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06); }
@@ -71,8 +72,8 @@ table tbody tr:nth-child(even) td { background: var(--light-green); }
 .xp-overview { grid-template-columns: repeat(2, 1fr); }
 .statistics, .kanban-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kanban-board { align-items: start; margin-bottom: 0; }
-.xp-card, .progress-section, .stat-card, .skill-card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); color: var(--default-color); }
-.xp-card, .skill-card { border-left: 4px solid var(--accent-color); }
+.xp-card, .progress-section, .stat-card, .skill-card, #form-output .result-card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); color: var(--default-color); }
+.xp-card, .skill-card, #form-output .result-card { border-left: 4px solid var(--accent-color); }
 .stat-card { text-align: center; }
 .xp-card h2, .stat-card h2, .skill-xp { color: var(--accent-color); font-weight: 700; }
 .progress-heading, .column-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 12px; color: var(--heading-color); }
@@ -83,5 +84,20 @@ table tbody tr:nth-child(even) td { background: var(--light-green); }
 .skill-card { padding: 16px; margin-bottom: 14px; }
 .column-count, .skill-status { display: inline-block; background: var(--light-green); color: var(--accent-hover); padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
 
+/* Contact Form, Info Box & Output */
+.contact .info-box, .contact .info-box :is(h3, h4, p, a, span, div) { color: #000 !important; }
+#contact-form .form-label { font-weight: 600; color: var(--heading-color); margin-bottom: 6px; }
+#contact-form .form-control { border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; color: var(--default-color); background: #fff; }
+#contact-form .form-control:focus { border-color: var(--accent-color); box-shadow: 0 0 0 0.2rem rgba(47, 122, 91, 0.15); }
+#contact-form .custom-range { accent-color: var(--accent-color); cursor: pointer; }
+#submitBtn { font-size: 16px; color: #fff; background: var(--accent-color); }
+#submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+#form-output .result-card { border: 1px solid var(--border-color); border-left: 4px solid var(--accent-color); padding: 20px; }
+#form-output .result-card p { margin-bottom: 6px; }
+#form-output .result-average { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-color); font-weight: 700; color: var(--heading-color); }
+
 @media (max-width: 768px) { .xp-overview, .statistics, .kanban-board { grid-template-columns: 1fr; } .progress-heading { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+```[cite: 3, 14]
+#contact-form .form-control.is-invalid { border-color: #dc3545; box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15); }
+#contact-form .error-msg { display: block; min-height: 18px; margin-top: 4px; font-size: 13px; color: #dc3545; }

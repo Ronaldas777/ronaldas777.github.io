@@ -127,36 +127,63 @@
               <h3>Get In Touch</h3>
               <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <div class="row gy-4">
+              <form id="contact-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="firstName" class="form-label">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" class="form-control" required>
+                    <small class="error-msg" id="firstNameError"></small>
+                  </div>
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                    <label for="lastName" class="form-label">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName" class="form-control" required>
+                    <small class="error-msg" id="lastNameError"></small>
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <div class="col-md-6">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                    <small class="error-msg" id="emailError"></small>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+370 6xx xxxxx" required>
+                    <small class="error-msg" id="phoneError"></small>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                    <label for="address" class="form-label">Address *</label>
+                    <input type="text" id="address" name="address" class="form-control" required>
+                    <small class="error-msg" id="addressError"></small>
                   </div>
 
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <div class="col-md-4">
+                    <label for="rating1" class="form-label">Rating 1 (1–10): <span id="rating1Val">5</span></label>
+                    <input type="range" id="rating1" name="rating1" class="form-range custom-range" min="1" max="10" value="5">
+                    <small class="error-msg" id="rating1Error"></small>
                   </div>
 
-                  <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                    <button type="submit" class="btn">Send Message</button>
+                  <div class="col-md-4">
+                    <label for="rating2" class="form-label">Rating 2 (1–10): <span id="rating2Val">5</span></label>
+                    <input type="range" id="rating2" name="rating2" class="form-range custom-range" min="1" max="10" value="5">
+                    <small class="error-msg" id="rating2Error"></small>
                   </div>
 
+                  <div class="col-md-4">
+                    <label for="rating3" class="form-label">Rating 3 (1–10): <span id="rating3Val">5</span></label>
+                    <input type="range" id="rating3" name="rating3" class="form-range custom-range" min="1" max="10" value="5">
+                    <small class="error-msg" id="rating3Error"></small>
+                  </div>
+
+                  <div class="col-12 d-flex gap-2 mt-3">
+                    <button type="submit" id="submitBtn" class="btn btn-primary" disabled>Submit</button>
+                    <button type="button" id="clearBtn" class="btn btn-outline">Clear</button>
+                  </div>
                 </div>
               </form>
-
+              <div id="form-output" class="mt-4"></div>
             </div>
           </div>
 
@@ -211,6 +238,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
