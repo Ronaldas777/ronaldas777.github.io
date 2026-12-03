@@ -494,3 +494,447 @@ table tbody tr:nth-child(even) td {
 table tbody tr:hover td {
     background-color: #c5dfd0;
 }
+
+/* =========================================
+   SKILLS & EXPERIENCE PROGRESS MODULE
+========================================= */
+
+/* General styling */
+
+:root {
+    --skills-green: #3a8064;
+    --skills-light-green: #e4f1ea;
+    --skills-dark: #203d35;
+    --skills-white: #ffffff;
+}
+
+/* Navigation */
+
+.navbar .nav-links a.active {
+    color: #79c6a0;
+}
+
+/* Page header */
+
+.page-header {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    color: var(--skills-dark);
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #777;
+}
+
+/* XP overview cards */
+
+.xp-overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.xp-card {
+    background: var(--skills-white);
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--skills-green);
+}
+
+.xp-card h3 {
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.xp-card h2 {
+    color: var(--skills-green);
+    font-size: 30px;
+}
+
+.xp-card p {
+    color: #777;
+    margin-top: 5px;
+}
+
+/* XP progress bar */
+
+.progress-section {
+    background: var(--skills-white);
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.progress-heading h3 {
+    color: var(--skills-dark);
+}
+
+.progress-track {
+    height: 18px;
+    background: #e5e5e5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        #3a8064,
+        #79c6a0
+    );
+    border-radius: 20px;
+    transition: width 1.2s ease;
+}
+
+.progress-description {
+    margin-top: 12px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* Skill statistics */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.stat-card {
+    background: var(--skills-white);
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.stat-card h2 {
+    color: var(--skills-green);
+    font-size: 32px;
+}
+
+.stat-card p {
+    color: #777;
+}
+
+/* Kanban board */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--skills-dark);
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 60px;
+}
+
+.kanban-column {
+    background: #edf2ef;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 250px;
+}
+
+.column-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--skills-dark);
+}
+
+.column-count {
+    background: var(--skills-light-green);
+    color: var(--skills-green);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Individual skill cards */
+
+.skill-card {
+    background: var(--skills-white);
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--skills-green);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.skill-card h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.skill-status {
+    display: inline-block;
+    background: var(--skills-light-green);
+    color: var(--skills-green);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.skill-xp {
+    margin-top: 12px;
+    color: var(--skills-green);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Footer */
+
+body:has(.kanban-board) footer {
+    background: var(--skills-dark);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .xp-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .progress-heading {
+        flex-direction: column;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-card,
+    .progress-fill {
+        transition: none;
+    }
+
+    .skill-card:hover {
+        transform: none;
+    }
+
+}
+/* Match Skills navigation to the rest of the website */
+body:has(.kanban-board) .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 5%;
+    background: #fff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+body:has(.kanban-board) .navbar .logo h1 {
+    color: var(--heading-color);
+}
+
+body:has(.kanban-board) .navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body:has(.kanban-board) .navbar .nav-links li {
+    margin: 0;
+    padding: 0;
+}
+
+body:has(.kanban-board) .navbar .nav-links li::before {
+    content: none;
+}
+
+body:has(.kanban-board) .navbar .nav-links a {
+    display: inline-block;
+    color: var(--heading-color);
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+body:has(.kanban-board) .navbar .nav-links a:hover,
+body:has(.kanban-board) .navbar .nav-links a.active {
+    color: #fff;
+    background: var(--accent-color);
+}
+/* ABOUT SECTION ANIMATED SHAPES */
+
+.about {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.about-shapes {
+    position: absolute;
+    top: 20px;
+    right: 5%;
+    width: 250px;
+    height: 180px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about .container {
+    position: relative;
+    z-index: 1;
+}
+
+.about-shapes .shape {
+    position: absolute;
+    display: block;
+    background: #3a8064;
+    opacity: 0.35;
+    animation: floatingShapes 5s ease-in-out infinite;
+}
+
+/* Circle */
+.about-shapes .circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    top: 20px;
+    left: 20px;
+}
+
+/* Square */
+.about-shapes .square {
+    width: 35px;
+    height: 35px;
+    top: 80px;
+    left: 110px;
+    animation-delay: 1s;
+}
+
+/* Triangle */
+.about-shapes .triangle {
+    width: 0;
+    height: 0;
+    top: 15px;
+    left: 180px;
+    background: transparent;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-bottom: 40px solid #3a8064;
+    animation-delay: 2s;
+}
+
+/* Floating and rotating animation */
+@keyframes floatingShapes {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(180deg);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .about-shapes .shape {
+        animation: none;
+    }
+}
+/* Services animated gradient */
+.services.animated-gradient {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+.services.animated-gradient::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+
+    background: linear-gradient(
+        45deg,
+        #203d35,
+        #3a8064,
+        #79c6a0,
+        #254c40,
+        #203d35
+    );
+
+    background-size: 300% 300%;
+    animation: servicesGradientMove 8s linear infinite;
+}
+
+@keyframes servicesGradientMove {
+    0% {
+        background-position: 0% 50%;
+        transform: rotate(0deg);
+    }
+    50% {
+        background-position: 100% 50%;
+        transform: rotate(5deg);
+    }
+    100% {
+        background-position: 0% 50%;
+        transform: rotate(0deg);
+    }
+}
+
+/* Keep section content above the gradient */
+.services.animated-gradient > * {
+    position: relative;
+    z-index: 1;
+}
