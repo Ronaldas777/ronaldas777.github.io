@@ -113,3 +113,18 @@ table tbody tr:nth-child(even) td { background: var(--light-green); }
   font-size: 18px;
 }
 .header .header-social-links a i { line-height: 1; }
+
+.skill-status-label { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--heading-color); }
+.skill-status-select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--default-color);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skill-status-select:focus { outline: none; border-color: var(--accent-color); }
